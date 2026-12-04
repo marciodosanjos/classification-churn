@@ -55,17 +55,17 @@ Apesar do nome `30d`, a definição da target considera o mês seguinte.
 ### 4. Tratamento de valores nulos
 
 - Foi criada a versão limpa `df_clean`, com duplicidades removidas e tipos/datas tratados.
-- Para `dias_ate_resolucao_ultima_ordem`, foi criada a flag `_missing`, preenchida com `1` quando o valor original era nulo, e os nulos foram substituídos pela mediana.
-- Para `meses_ate_fim_fidelidade`, os nulos foram preenchidos com `0`, interpretados como ausência de plano de fidelidade.
-- Para `meses_desde_fim_fidelidade`, foi criada a flag `_missing` e os nulos foram preenchidos com `0`.
-- Para `meses_desde_fim_desconto`, foi criada a flag `_missing` e os nulos foram preenchidos com `0`, indicando ausência de desconto registrado.
-- Para `csat_ultimo_contato`, foi criada a flag `_missing` e os nulos foram preenchidos pela mediana.
-- Para `nps`, foi criada a flag `_missing` e os nulos foram preenchidos pela mediana.
-- Para `pct_reajuste_ultimo`, foi criada a flag `_missing` e os nulos foram preenchidos com `0`.
-- Para `dados_gb_wifi_offload`, foi criada a flag `_missing` e os nulos foram preenchidos pela mediana.
-- Para `distancia_ao_segmento`, foi criada a flag `_missing` e os nulos foram preenchidos pela mediana.
-- Para `variacao_logins_app`, foi criada a flag `_missing` e os nulos foram preenchidos pela mediana.
-- Para `tempo_resolucao_medio`, foi criada a flag `_missing` e os nulos foram preenchidos pela mediana.
+- Para `dias_ate_resolucao_ultima_ordem`, foi criada a flag `teve_ordem_reparo`, preenchida com `1` quando o cliente nunca teve ordem de reparo, e `0` quando cliente já teve ordem de reparo. Além disso, os valores nulos foram substituídos por `0`
+- Para `meses_ate_fim_fidelidade`, os nulos foram preenchidos com `0`, interpretados como ausência de plano de fidelidade, e foi criada flag `teve_fidelidade`, para distinguir usuários que tiveram fidelidade dos que nunca tiveram
+- Para `meses_desde_fim_fidelidade`, os nulos foram preenchidos com `0` e `teve_fidelidade` indica histórico de fidelidade
+- Para `meses_desde_fim_desconto`, foi criada a flag `teve_desconto` e os nulos foram preenchidos com `0`, indicando ausência de desconto registrado.
+- Para `csat_ultimo_contato`, foi criada a flag `_missing` e os nulos foram preenchidos com `0`.
+- Para `nps`, foi criada a flag `_missing` e os nulos foram preenchidos com `0`.
+- Para `pct_reajuste_ultimo`, foi criada a flag `teve_reajuste` e os nulos foram preenchidos com `0`.
+- Para `dados_gb_wifi_offload`, foi criada a flag `_missing` e os nulos foram preenchidos com `0`.
+- Para `distancia_ao_segmento`, foi criada a flag `_missing` e os nulos foram preenchidos com `0`.
+- Para `variacao_logins_app`, foi criada a flag `_missing` e os nulos foram preenchidos com `0`.
+- Para `tempo_resolucao_medio`, foi criada a flag `_missing` e os nulos foram preenchidos com `0`.
 - Ao todo, as flags indicam que a ausência do valor original foi preservada como informação para o modelo.
 
 ### 5. Separação entre treinamento e teste
